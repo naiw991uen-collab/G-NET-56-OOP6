@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Net.Sockets;
 using System.Reflection;
+using System.Runtime.Intrinsics.X86;
 using System.Security.Cryptography;
 
 namespace Assignment_OOP_7
@@ -34,6 +35,25 @@ namespace Assignment_OOP_7
 
 
             #endregion
+
+            #region Part 01 Question 2
+
+            // Interface: Can Multiple inheritance needed -  Can not Shared implementation required -
+            // Can Represents a capability - Can not Represents an "is-a" hierarchy - Can not Has constructors / fields -
+            // Can Loose coupling / extensibility.
+
+            // Abstract Class: Can not Multiple inheritance needed -  Can Shared implementation required -
+            // Can not Represents a capabilit - Can Represents an "is-a" hierarchy - Can Has constructors / fields -
+            // Can not Loose coupling / extensibility.
+
+            // Abstract: You want to share a common identity and state/variables among closely related classes.
+            // You want to provide common, ready - to - use code(concrete methods) that child classes can inherit automatically.
+
+            // Interface: You want to define a specific behavior/capability that can be shared by completely unrelated classes 
+            // You need to support multiple inheritance to allow a class to implement multiple distinct behaviors.
+
+            #endregion
+
         }
     }
 }
