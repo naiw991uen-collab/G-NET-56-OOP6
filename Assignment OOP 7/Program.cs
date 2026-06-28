@@ -77,6 +77,30 @@ namespace Assignment_OOP_7
 
             #endregion
 
+            #region Part 01 Question 4
+
+            // Answer (a)
+            // A partial class allows you to split a single class definition across multiple files — the compiler merges them into one class
+            // Because they want Organize large classes, Team collaboration, Enable code generation and Protect manual code
+
+            // Answer (b)
+            // A partial method is declared in one part of a partial class and optionally implemented in another part.
+            // Yes, it will still compile perfectly. If a partial method has no implementation, the C# compiler completely removes the method signature and all calls to it during compilation.
+
+            // Answer (c)
+            // An extension method lets you add new methods to an existing type without modifying its source code, without inheritance, and without recompiling.
+            // The class containing the method must be defined as public static - The extension method itself must be defined as public static - The first parameter of the method must use the this modifier followed by the target type being extended.
+             
+            // Answer (d)
+            // Log: result = 20
+            // $20.00
+
+
+
+
+
+            #endregion
+
         }
     }
 }
