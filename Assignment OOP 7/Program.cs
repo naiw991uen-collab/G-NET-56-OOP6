@@ -3,6 +3,7 @@ using System.Net.Sockets;
 using System.Reflection;
 using System.Runtime.Intrinsics.X86;
 using System.Security.Cryptography;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Assignment_OOP_7
 {
@@ -51,6 +52,28 @@ namespace Assignment_OOP_7
 
             // Interface: You want to define a specific behavior/capability that can be shared by completely unrelated classes 
             // You need to support multiple inheritance to allow a class to implement multiple distinct behaviors.
+
+            #endregion
+
+            #region Part 01 Question 3
+
+            // a) Can not  write: Appliance a = new Appliance("LG"); 
+            // because Appliance is an abstract class, and abstract classes cannot be instantiated (cannot create objects using new so can not use new).
+
+
+
+            // b) 1- PowerConsumption(): Abstract Method Because it has not implementation.
+            // Every appliance must consume power, but each one calculates it in a completely different way. Making it abstract forces every child class to provide its own specific implementation.
+
+            // 2- Status(): Virtual Method It has a default implementation in the base class, but it can be overridden.
+            // Most appliances share a common default state ("Standby"), but some need to change it when active
+
+            // 3- Label(): Concrete Method Because It has a complete, fixed implementation in the base class and is not intended to be overridden.
+            // The logic for generating the label string is exactly the same for all appliances.
+
+
+            // c) It will return "Standby".
+            // The Toaster class does not override the Status() method in its code.
 
             #endregion
 
