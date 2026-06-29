@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using Assignment_OOP_7.cinema;
+using System.ComponentModel;
 using System.Net.Sockets;
 using System.Reflection;
 using System.Runtime.Intrinsics.X86;
@@ -90,7 +91,7 @@ namespace Assignment_OOP_7
             // Answer (c)
             // An extension method lets you add new methods to an existing type without modifying its source code, without inheritance, and without recompiling.
             // The class containing the method must be defined as public static - The extension method itself must be defined as public static - The first parameter of the method must use the this modifier followed by the target type being extended.
-             
+
             // Answer (d)
             // Log: result = 20
             // $20.00
@@ -99,6 +100,48 @@ namespace Assignment_OOP_7
 
 
 
+            #endregion
+
+            #region Part 2
+
+            Cinema cinema = new Cinema("Cinema");
+            cinema.OpenCinema();
+            
+            Console.WriteLine(" // Ticket t = new Ticket(\"Test\", 100);  // ERROR: Cannot create instance of abstract type 'Ticket'");
+            Console.WriteLine();
+
+            StandardTicket t1 = new StandardTicket("Inception", 80m, "A5");
+            VIPTicket t2 = new VIPTicket("Avengers", 200m, true);
+            IMAXTicket t3 = new IMAXTicket("Dune", 100m, true);
+
+            t1.Book();
+            t2.Book();
+            t3.Book();
+
+            cinema.AddTicket(t1);
+            cinema.AddTicket(t2);
+            cinema.AddTicket(t3);
+
+            cinema.PrintAllTickets();
+            Console.WriteLine();
+
+            Console.WriteLine(" --- Polymorphism: Final Price per Ticket ---");
+            Ticket[] tickets = { t1, t2, t3 };
+            foreach (Ticket ticket in tickets) 
+            {
+                Console.WriteLine($"{ticket.GetType().Name} => {ticket.GetFinalPrice():F2}");
+            }
+            Console.WriteLine();
+
+            Console.WriteLine(" --- Extension Method: Receipt --- ");
+            Console.WriteLine(t2.GetReceipt());
+            Console.WriteLine();
+
+            Console.WriteLine(" --- Extension Method: Total Revenue --- ");
+            Console.WriteLine($" Total Revenue: {tickets.TotalRevenue()}");
+            Console.WriteLine();
+
+            cinema.CloseCinema();
             #endregion
 
         }
